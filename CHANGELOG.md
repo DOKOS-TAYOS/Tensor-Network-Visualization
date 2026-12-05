@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.4] — Pending release
+
 ### Changed
 
 - **Dependency refresh:** Raised runtime minimums for Matplotlib, NetworkX (3.6.1 on Python 3.11, 3.7 on Python 3.12+), and NumPy (2.4.5 on Python 3.11, 2.5.5 on Python 3.12+); refreshed development and CI pins while retaining the TensorKrowch, TensorNetwork, Quimb, and TeNPy version requirements.
@@ -251,6 +253,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PyPI project URLs for documentation and this changelog.
 - README badges for CI, PyPI version, Python support, and license.
 
+[Unreleased]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.4...HEAD
+[2.0.4]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.0...v2.0.1
