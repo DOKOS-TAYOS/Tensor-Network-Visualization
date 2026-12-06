@@ -59,11 +59,11 @@ dev = [
     "physics-tenpy>=1.0.6",
 ]
 jupyter = ["ipympl>=0.9.0", "ipywidgets>=8.0", "jupyterlab>=4.6.7", "notebook>=7.6.6"]
-tensorkrowch = ["tensorkrowch>=1.1", "torch>=2.15.0", "filelock>=4.3.0"]
+tensorkrowch = ["tensorkrowch>=1.1", "torch>=2.15.0", "filelock>=4.3.0", "setuptools>=84.1.0"]
 tensornetwork = ["tensornetwork>=0.4"]
 quimb = ["quimb>=1.7"]
 tenpy = ["physics-tenpy>=1.0.6"]
-einsum = ["torch>=2.15.0", "filelock>=4.3.0"]
+einsum = ["torch>=2.15.0", "filelock>=4.3.0", "setuptools>=84.1.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
