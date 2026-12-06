@@ -85,6 +85,9 @@ python -m pip install "tensor-network-visualization[jupyter,quimb,einsum]"
 
 ## Jupyter Setup
 
+The Jupyter extra requires Python 3.11.5 or newer because patched Soup Sieve releases
+require this interpreter baseline. The base installation retains Python 3.11 support.
+
 In a notebook cell, install the Jupyter extra:
 
 ```python
