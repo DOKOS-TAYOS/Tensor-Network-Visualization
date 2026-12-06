@@ -142,7 +142,7 @@ def test_tmp_path_allows_file_writes(tmp_path: Path) -> None:
 def test_dev_requirements_pin_verification_tools_and_use_editable_install() -> None:
     lines = _load_requirements_lines(Path("requirements.dev.txt"))
 
-    assert "-e ." in lines
+    assert "-e .[einsum]" in lines
     assert {
         "build==1.6.1",
         "bandit==1.9.4",

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Raise PyTorch to 2.15.0 and filelock to 4.3.0 in the einsum and
+  TensorKrowch extras and development environment, and require setuptools
+  84.1.0 or newer in PyTorch-dependent extras. Require JupyterLab
+  4.6.7 and Notebook 7.6.6 in the Jupyter extra; test and audit its
+  resolved dependencies on Python 3.11.
+
 - Raise the isolated build requirement to setuptools 84.1.0+ (the development environment already uses 84.2.1).
 
 ## [2.0.4] — 2026-12-06
