@@ -145,6 +145,37 @@ jobs:
       - name: Security
         run: python scripts/verify.py security
 
+      - name: Audit the official CPU wheel against its upstream public version
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          from packaging.version import Version
+
+          packages = json.loads(subprocess.check_output(
+              [sys.executable, "-m", "pip", "list", "--format=json",
+               "--local", "--exclude-editable"], text=True
+          ))
+          lines = []
+          for package in packages:
+              name, version = package["name"], package["version"]
+              if name.lower() == "torch":
+                  parsed = Version(version)
+                  assert parsed.local == "cpu" and parsed >= Version("2.15.0")
+                  print(f"Auditing official CPU wheel {version} as upstream {parsed.public}")
+                  version = parsed.public
+              lines.append(f"{name}=={version}")
+          Path(os.environ["RUNNER_TEMP"], "resolved-extra.txt").write_text(
+              "\n".join(lines) + "\n", encoding="utf-8"
+          )
+          PY
+          python -m pip_audit --no-deps --disable-pip --strict -r "$RUNNER_TEMP/resolved-extra.txt"
+
   required-pr-ci:
     name: ${{ github.event_name == 'pull_request' && 'required-pr-ci' || 'push-ci-summary' }}
     if: ${{ always() }}
