@@ -38,9 +38,9 @@ jobs:
 
       - name: Verify and audit Jupyter optional extra on minimum Python
         run: |
-          python -m pip install -e ".[jupyter]" pip-audit==2.10.1 "setuptools>=84.1.0"
+          python -m pip install -e ".[jupyter]" "soupsieve==4.0.0" pip-audit==2.10.1 "setuptools>=84.1.0"
           python -m pip check
-          python -c "import ipympl, ipywidgets, jupyterlab, notebook"
+          python -c "import ipympl, ipywidgets, jupyterlab, notebook, soupsieve; from bs4 import BeautifulSoup; assert soupsieve.select_one('div span', BeautifulSoup('<div><span>ok</span></div>', 'html.parser')).text == 'ok'"
           jupyter lab --version
           jupyter notebook --version
           python -m pip_audit --skip-editable --local

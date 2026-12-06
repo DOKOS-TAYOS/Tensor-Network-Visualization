@@ -91,7 +91,7 @@ python -m pip install tensor-network-visualization
 
 The base install only depends on `numpy`, `matplotlib`, and `networkx`.
 
-For interactive Jupyter figures:
+For interactive Jupyter figures, use Python 3.11.5 or newer (required by the patched Soup Sieve dependency):
 
 ```bash
 python -m pip install "tensor-network-visualization[jupyter]"
