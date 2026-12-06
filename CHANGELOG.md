@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Raise the isolated build requirement to setuptools 84.1.0+ (the development environment already uses 84.2.1).
+
 ## [2.0.4] — 2026-12-06
 
 ### Changed
