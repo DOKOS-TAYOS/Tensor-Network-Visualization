@@ -1,4 +1,4 @@
--e .
+-e .[einsum]
 filelock==4.3.3
 bandit==1.9.4
 build==1.6.1
