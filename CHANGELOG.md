@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Require Soup Sieve 4.0 or newer in the Jupyter extra to address CVE-2026-126190 and earlier selector-parser advisories. This extra now requires Python 3.11.5 or newer; the base installation is unchanged.
+
 - Raise PyTorch to 2.15.0 and filelock to 4.3.0 in the einsum and
   TensorKrowch extras and development environment, and require setuptools
   84.1.0 or newer in PyTorch-dependent extras. Require JupyterLab
