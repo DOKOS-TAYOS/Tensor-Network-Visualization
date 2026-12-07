@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.5] — Pending release
+
 ### Security
 
 - Require Soup Sieve 4.0 or newer in the Jupyter extra to address CVE-2026-126190 and earlier selector-parser advisories. This extra now requires Python 3.11.5 or newer; the base installation is unchanged.
@@ -265,7 +267,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PyPI project URLs for documentation and this changelog.
 - README badges for CI, PyPI version, Python support, and license.
 
-[Unreleased]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.4...HEAD
+[Unreleased]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.5...HEAD
+[2.0.5]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.4...v2.0.5
 [2.0.4]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization/compare/v2.0.1...v2.0.2
