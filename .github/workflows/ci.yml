@@ -133,13 +133,12 @@ jobs:
       - name: Install pinned dev requirements
         run: python -m pip install -r requirements.dev.txt
 
-      - name: Lint and check formatting
+      - name: Quality
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-        run: |
-          python -m ruff check .
-          python -m ruff format --check .
+        run: python scripts/verify.py quality
 
       - name: Type check installed environment
+        if: matrix.os != 'ubuntu-latest' || matrix.python-version != '3.12'
         run: python -m pyright
 
       - name: Smoke example
