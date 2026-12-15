@@ -249,13 +249,13 @@ See [Installation](docs/installation.md) and [User Guide](docs/guide.md) for det
 ### Install the source checkout for demos
 
 These scripts live in the repository. Use a new checkout (not the published
-package directory). This base demo uses no external tensor backend.
+package directory). This theme comparison builds a small Quimb network, so install the Quimb extra.
 
 ```powershell
 git clone https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization.git
 cd Tensor-Network-Visualization
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m pip install -e ".[quimb]"
 .\.venv\Scripts\python.exe examples/run_demo.py themes overview --view 2d
 ```
 
@@ -263,7 +263,7 @@ python -m venv .venv
 git clone https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization.git
 cd Tensor-Network-Visualization
 python3 -m venv .venv
-.venv/bin/python -m pip install -e .
+.venv/bin/python -m pip install -e ".[quimb]"
 .venv/bin/python examples/run_demo.py themes overview --view 2d
 ```
 
