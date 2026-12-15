@@ -85,32 +85,52 @@ Python for `tensornetwork`, `quimb`, `einsum`, or `tensorkrowch`.
 - Import package: `tensor_network_viz`
 - Requires Python 3.11 or newer.
 
-```bash
-python -m pip install tensor-network-visualization
+**Commands:** [Published package](#published-package) · [First figure](#basic-usage) · [Repository demos](#demo-gallery) · [Documentation](#documentation).
+
+### Published package
+
+Start in a new project directory. Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install tensor-network-visualization
+.\.venv\Scripts\python.exe -c "import tensor_network_viz; print('Import OK')"
 ```
 
-The base install only depends on `numpy`, `matplotlib`, and `networkx`.
-
-For interactive Jupyter figures, use Python 3.11.5 or newer (required by the patched Soup Sieve dependency):
+Linux/Bash:
 
 ```bash
-python -m pip install "tensor-network-visualization[jupyter]"
+python3 -m venv .venv
+.venv/bin/python -m pip install tensor-network-visualization
+.venv/bin/python -c "import tensor_network_viz; print('Import OK')"
 ```
 
-For backend-specific packages, install the matching extra, for example:
+The base install only depends on NumPy, Matplotlib and NetworkX. The final
+command should print Import OK. Stop if installation fails. The following
+examples use this environment; save each ordinary Python example as a
+separate file and invoke it with the environment's Python interpreter.
+
+For interactive Jupyter figures, use Python 3.11.5 or newer (required by the
+patched Soup Sieve dependency). Install the extra into the environment you
+will use as the notebook kernel:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "tensor-network-visualization[jupyter]"
+```
 
 ```bash
-python -m pip install "tensor-network-visualization[quimb]"
+.venv/bin/python -m pip install "tensor-network-visualization[jupyter]"
 ```
 
-See [docs/installation.md](docs/installation.md) for virtual environments, all optional extras, and
-local development installs.
+Install only the backend extras you need. See [installation](docs/installation.md)
+for all extras, Jupyter setup and source installations. Repository demo scripts
+are not assumed to be available in the published wheel.
 
 ## Basic Usage
 
 ### NumPy `einsum` trace (base install)
 
-This example uses only base dependencies and a NumPy-backed `EinsumTrace`.
+This example uses only base dependencies and a NumPy-backed `EinsumTrace`. Save it as `first_figure.py` in the project directory.
 
 ```python
 import numpy as np
@@ -132,12 +152,29 @@ fig, ax = show_tensor_network(
 fig.savefig("einsum-network.png", bbox_inches="tight")
 ```
 
+Run the saved script with the same environment:
+
+```powershell
+.\.venv\Scripts\python.exe first_figure.py
+```
+
+```bash
+.venv/bin/python first_figure.py
+```
+
+The expected result is `einsum-network.png` in the current directory. Use a
+new directory if you want to keep an earlier figure.
+
 ### TensorKrowch
 
 Install the TensorKrowch extra (see [Installation](docs/installation.md) for details):
 
+```powershell
+.\.venv\Scripts\python.exe -m pip install "tensor-network-visualization[tensorkrowch]"
+```
+
 ```bash
-python -m pip install "tensor-network-visualization[tensorkrowch]"
+.venv/bin/python -m pip install "tensor-network-visualization[tensorkrowch]"
 ```
 
 ```python
@@ -160,7 +197,8 @@ fig.savefig("tensorkrowch-network.png", bbox_inches="tight")
 Use `show=False` when you want to save or customize the figure yourself. Use
 `show_controls=False` when you want a clean static figure with no embedded Matplotlib controls.
 
-In a notebook, use this exact recipe:
+For an independent notebook example, select the prepared Python environment as
+its kernel. Use this recipe (base NumPy trace with interactive figures):
 
 ```python
 %pip install "tensor-network-visualization[jupyter]"
@@ -172,10 +210,17 @@ first plotting cell:
 ```python
 %matplotlib widget
 
-from tensor_network_viz import PlotConfig, show_tensor_network
+import numpy as np
+from tensor_network_viz import EinsumTrace, PlotConfig, einsum, show_tensor_network
 
+trace = EinsumTrace()
+a = np.ones((2, 3))
+x = np.ones(3)
+trace.bind("A", a)
+trace.bind("x", x)
+einsum("ab,b->a", a, x, trace=trace, backend="numpy")
 fig, ax = show_tensor_network(
-    network,
+    trace,
     config=PlotConfig(show_tensor_labels=True, hover_labels=True),
 )
 ```
@@ -200,6 +245,33 @@ See [Installation](docs/installation.md) and [User Guide](docs/guide.md) for det
 - [Demo Commands](commands.md): copy-paste commands for every repository demo.
 
 ## Demo Gallery
+
+### Install the source checkout for demos
+
+These scripts live in the repository. Use a new checkout (not the published
+package directory). This base demo uses no external tensor backend.
+
+```powershell
+git clone https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization.git
+cd Tensor-Network-Visualization
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe examples/run_demo.py themes overview --view 2d
+```
+
+```bash
+git clone https://github.com/DOKOS-TAYOS/Tensor-Network-Visualization.git
+cd Tensor-Network-Visualization
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/python examples/run_demo.py themes overview --view 2d
+```
+
+The last command opens the theme comparison figure; close it to finish.
+For the remaining repository commands, activate this environment or invoke
+its Python interpreter explicitly. Install matching backend extras from
+[installation](docs/installation.md) before engine-specific or translation demos.
+For development, install the dev extra and run the documented test suite.
 
 The repository examples are organized around the same launcher:
 
